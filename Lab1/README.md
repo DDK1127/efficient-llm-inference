@@ -239,17 +239,6 @@ for (k0 = 0; k0 < K; k0 += BK) {
 
 ---
 
-## What I learned
-
-- **Find the bottleneck first, then fix exactly that.** Each step's speedup came from the stall that ncu showed was largest.
-- **Count instructions, not just bytes.** Parts 2–3 were limited by how many load instructions could be issued, not by DRAM bandwidth. A 95% L1 hit rate does not help if every FMA still needs two load instructions.
-- **Reuse data as close to the FP32 units as possible.** Cache reuse saves DRAM traffic, shared memory saves global loads, and only register reuse removes load instructions.
-- **Higher occupancy is not always better.** The fastest kernels run at 27–33% occupancy. Short latency per instruction matters more.
-- **Bigger tiles are not always better.** Block size changes how evenly the work is spread over 84 SMs and whether another block can run during a barrier.
-- **Verify predictions with numbers.** Sectors per request (16.5 → 2.5), LDS per FMA (1.25 → 0.0625), bank-conflict wavefronts and issue rates were all derived by hand and matched ncu.
-
----
-
 ## Files
 
 ```
