@@ -1,0 +1,57 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z15sgemm_vec4_dbufILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z15sgemm_vec4_dbufILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 108 registers, 16384 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10sgemm_vec4ILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z10sgemm_vec4ILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 118 registers, 8192 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi128ELi128ELi8ELi4ELi4EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi128ELi128ELi8ELi4ELi4EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, 8192 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi256ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi256ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, 12288 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi128ELi128ELi16ELi8ELi8EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi128ELi128ELi16ELi8ELi8EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 112 registers, 16384 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi128ELi64ELi8ELi8ELi4EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi128ELi64ELi8ELi8ELi4EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, 6144 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi64ELi64ELi8ELi4ELi4EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi64ELi64ELi8ELi4ELi4EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 60 registers, 4096 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_reg2dILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_reg2dILi128ELi128ELi8ELi8ELi8EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, 8192 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10sgemm_smemILi32EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z10sgemm_smemILi32EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, 8192 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10sgemm_smemILi16EEviiifPKfS1_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z10sgemm_smemILi16EEviiifPKfS1_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, 2048 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z15count_bad_guardPKjmPy' for 'sm_86'
+ptxas info    : Function properties for _Z15count_bad_guardPKjmPy
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, 376 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z8l2_evictPK6float4mPf' for 'sm_86'
+ptxas info    : Function properties for _Z8l2_evictPK6float4mPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, 376 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z15sgemm_coalescediiifPKfS0_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z15sgemm_coalescediiifPKfS0_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 400 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11sgemm_naiveiiifPKfS0_fPf' for 'sm_86'
+ptxas info    : Function properties for _Z11sgemm_naiveiiifPKfS0_fPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 400 bytes cmem[0]

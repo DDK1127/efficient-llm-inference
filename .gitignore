@@ -1,5 +1,21 @@
-source/
 Submitted/
 .DS_Store
 **/data/
 Lab0/devquery
+
+# Lab1: Nsight Compute / Nsight Systems reports (507 MB, one file > 100 MB)
+Lab1/nsight_Compute_report/
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+
+# Lab1: report (PDF, LaTeX source and screenshots are kept local)
+Lab1/report/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
