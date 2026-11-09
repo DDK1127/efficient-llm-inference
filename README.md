@@ -5,6 +5,7 @@ Labs for the Edge AI course at NYCU, Fall 2025.
 | Lab | Topic |
 |:---:|:------|
 | [Lab0](Lab0) | Fine-tuning MobileNetV2 on CIFAR-10 and speeding up LLM inference with `torch.compile` |
+| [Lab2](Lab2) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
 
 ## Lab0 — PyTorch Basics and `torch.compile`
 

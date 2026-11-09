@@ -19,3 +19,16 @@ Lab1/report/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# Lab2: files from the TA or others (template copies, model weights, the paper PDF)
+Lab2/*.pth
+Lab2/part1_original.ipynb
+Lab2/evaluate.py
+Lab2/run_eval.py
+Lab2/Part3/*.pdf
+
+# Lab2: reports are kept local (same as Lab1)
+Lab2/report_part*/
+
+# Python cache
+__pycache__/
