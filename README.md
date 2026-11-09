@@ -5,6 +5,7 @@ Labs for the Edge AI course at NYCU, Fall 2025.
 | Lab | Topic |
 |:---:|:------|
 | [Lab0](Lab0) | Fine-tuning MobileNetV2 on CIFAR-10 and speeding up LLM inference with `torch.compile` |
+| [Lab1](Lab1) | FP32 SGEMM kernel in CUDA, from a naive kernel to 76.5% of cuBLAS |
 | [Lab2](Lab2) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
 
 ## Lab0 — PyTorch Basics and `torch.compile`
@@ -46,3 +47,58 @@ nvcc devquery.cu -o devquery
 ### Running the notebook
 
 Requires a CUDA GPU. CIFAR-10 is downloaded to `data/cifar10/` on the first run. Part 2 needs access to the [Llama 3.2 model](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) on Hugging Face and a login with `hf auth login`.
+
+## Lab1 — FP32 SGEMM Kernel in CUDA
+
+Writes the same matrix multiplication many times, from a naive kernel to a register-blocked, double-buffered one, using only FP32 CUDA cores. Every step is measured on an RTX A6000 and explained with Nsight Compute metrics.
+
+At $4096^3$:
+
+| Kernel | Time (ms) | GFLOP/s | % of cuBLAS |
+|:--|--:|--:|--:|
+| cuBLAS (reference) | 5.96 | 23,054 | 100% |
+| `naive` | 449.78 | 306 | 1.3% |
+| `coalesced` | 63.64 | 2,160 | 9.4% |
+| `smem16` | 48.16 | 2,854 | 12.4% |
+| `reg2d_128x128x8_8x8` | 10.67 | 12,877 | 55.9% |
+| **`custom_vec4_dbuf`** | **7.87** | **17,467** | **76.5%** |
+
+The final kernel is **57× faster than the naive kernel**. Details, profiling and build steps are in [`Lab1/README.md`](Lab1/README.md).
+
+## Lab2 — Large Language Model Compression
+
+Three parts on model compression. Details and run steps are in [`Lab2/README.md`](Lab2/README.md).
+
+### Part 1: Linear quantization
+
+Implements linear quantization step by step on MobileNetV2 in [`part1.ipynb`](Lab2/part1.ipynb): scale and zero point, per-channel and group-wise quantization, integer-only Linear / Conv, clipping search, BatchNorm folding and fake quantization with a straight-through estimator. All tests pass.
+
+### Part 2: Compressing Qwen3-4B
+
+Compresses the 252 Linear layers of `Qwen/Qwen3-4B` under four targets. PPL is WikiText-2 test perplexity (base model: 13.64).
+
+| Case | Target | Method | Ratio | PPL |
+|:--:|:--|:--|--:|--:|
+| 1 | > 75%, PPL < 15 | GPTQ, attention 3-bit, MLP 4-bit | 75.66% | 14.18 |
+| 2 | ≥ 81%, PPL < 20 | GPTQ, q/k/v 2-bit, others 3-bit | 81.30% | 16.67 |
+| 3 | SVD ≥ 20%, = 50%, PPL < 50 | activation-aware SVD + INT8 | 50.21% | 20.02 |
+| 4 | pruning ≥ 20%, ≥ 85%, PPL < 50 | structured pruning + GPTQ | 85.98% | 24.63 |
+
+```bash
+cd Lab2/Part2 && bash 314553040_run.sh
+```
+
+### Part 3: Calibration-free MX quantization (AdaptQuant)
+
+Every 16 × 32 tile of the weights and activations is stored in MXFP4 or MXFP6, chosen from the tile's $\log_2(\text{amax}/\text{rms})$ with thresholds derived once on a different model (Qwen2.5-1.5B).
+
+| | Effective bits | PPL |
+|:--|--:|--:|
+| Uniform MXFP4 | 4.25 | 18.55 |
+| **AdaptQuant** | **5.242** (limit 5.3) | **14.36** |
+
+```bash
+cd Lab2/Part3 && bash run.sh
+```
+
+Parts 2 and 3 need Python 3.11 and `torch==2.5.1+cu121`; the scripts install the other packages from `requirements.txt`.
