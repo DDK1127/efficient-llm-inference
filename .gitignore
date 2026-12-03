@@ -32,3 +32,13 @@ Lab2/report_part*/
 
 # Python cache
 __pycache__/
+
+# Lab3: report and its screenshots are kept local (same as Lab1, Lab2)
+Lab3/report.md
+Lab3/report.pdf
+Lab3/report_style.css
+Lab3/make_pdf.sh
+Lab3/part2/*.png
+
+# Lab3: the surveyed paper is not redistributed
+source/rkv/

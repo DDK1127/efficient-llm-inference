@@ -7,6 +7,7 @@ Labs for the Edge AI course at NYCU, Fall 2025.
 | [Lab0](Lab0) | Fine-tuning MobileNetV2 on CIFAR-10 and speeding up LLM inference with `torch.compile` |
 | [Lab1](Lab1) | FP32 SGEMM kernel in CUDA, from a naive kernel to 76.5% of cuBLAS |
 | [Lab2](Lab2) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
+| [Lab3](Lab3) | KV cache compression: cache-size analysis, KeyDiff / SnapKV / PyramidKV presses in kvpress, RULER evaluation, and a survey of R-KV |
 
 ## Lab0 — PyTorch Basics and `torch.compile`
 
@@ -102,3 +103,24 @@ cd Lab2/Part3 && bash run.sh
 ```
 
 Parts 2 and 3 need Python 3.11 and `torch==2.5.1+cu121`; the scripts install the other packages from `requirements.txt`.
+
+## Lab3 — KV Cache Compression
+
+Details are in [`Lab3/README.md`](Lab3/README.md).
+
+### Part 1: KV cache basics
+
+With Llama-3.2-1B, the cache makes generating 64 tokens 12.2× faster at a 4096-token prompt. The cache size $2 \cdot N \cdot L \cdot H_{kv} \cdot d_h \cdot p$ matches the measured size for Llama-3.2-3B (GQA), Gemma-2B (MQA), SmolLM2-1.7B (MHA) and Llama-3.2-1B.
+
+### Part 2: Writing presses for kvpress
+
+Four presses in [`my_presses.py`](Lab3/part2/my_presses.py): KeyDiff, keep-first-and-last, SnapKV (window queries recomputed from the hidden states) and PyramidKV. All 35 tests pass. RULER 4K, Llama-3.2-3B-Instruct, half of the cache kept:
+
+| | Full | Knorm | KeyDiff | SnapKV | SnapKV, question-aware |
+|:--|--:|--:|--:|--:|--:|
+| Average (%) | 92.19 | 72.81 | 86.36 | 62.19 | 84.69 |
+
+### Part 3: Survey
+
+R-KV (NeurIPS 2025), a decoding-time eviction method for reasoning models that combines SnapKV-style attention with a KeyDiff-like redundancy score.
+
