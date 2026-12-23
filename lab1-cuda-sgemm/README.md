@@ -242,7 +242,7 @@ for (k0 = 0; k0 < K; k0 += BK) {
 ## Files
 
 ```
-Lab1/
+lab1-cuda-sgemm/
 ├── src/
 │   ├── kernels.cuh          kernel registry + kPart4Chain
 │   ├── kernels/

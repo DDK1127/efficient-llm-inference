@@ -11,7 +11,7 @@ Draft **Qwen2.5-0.5B-Instruct**, target **Qwen2.5-3B-Instruct**, FP16, on an NVI
 | | |
 |:--|:--|
 | Environment | `uv sync` with the TA's `pyproject.toml` / `uv.lock` (Python 3.12, torch 2.14.1+cu126, transformers 5.24.1) |
-| Template | [`source/lab4.zip`](../source/lab4.zip) |
+| Template | [`course-materials/lab4.zip`](../course-materials/lab4.zip) |
 | Run | copy `lab4.ipynb` into the TA's lab folder, then `uv run jupyter lab lab4.ipynb` |
 
 ---

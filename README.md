@@ -1,18 +1,18 @@
-# Edge AI
+# Efficient LLM Inference
 
-Labs for the Edge AI course at NYCU, Fall 2025.
+Labs for the Edge AI course at NYCU, Fall 2026.
 
 | Lab | Topic |
 |:---:|:------|
-| [Lab0](Lab0) | Fine-tuning MobileNetV2 on CIFAR-10 and speeding up LLM inference with `torch.compile` |
-| [Lab1](Lab1) | FP32 SGEMM kernel in CUDA, from a naive kernel to 76.5% of cuBLAS |
-| [Lab2](Lab2) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
-| [Lab3](Lab3) | KV cache compression: cache-size analysis, KeyDiff / SnapKV / PyramidKV presses in kvpress, RULER evaluation, and a survey of R-KV |
-| [Lab4](Lab4) | Speculative decoding: roofline analysis, draft/target speculation, CUDA graphs and `torch.compile`, tree vs. batched speculation |
+| [Lab0](lab0-pytorch-basics) | Fine-tuning MobileNetV2 on CIFAR-10 and speeding up LLM inference with `torch.compile` |
+| [Lab1](lab1-cuda-sgemm) | FP32 SGEMM kernel in CUDA, from a naive kernel to 76.5% of cuBLAS |
+| [Lab2](lab2-llm-compression) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
+| [Lab3](lab3-kv-cache-compression) | KV cache compression: cache-size analysis, KeyDiff / SnapKV / PyramidKV presses in kvpress, RULER evaluation, and a survey of R-KV |
+| [Lab4](lab4-speculative-decoding) | Speculative decoding: roofline analysis, draft/target speculation, CUDA graphs and `torch.compile`, tree vs. batched speculation |
 
 ## Lab0 — PyTorch Basics and `torch.compile`
 
-All work is in [`Lab0.ipynb`](Lab0/Lab0.ipynb).
+All work is in [`Lab0.ipynb`](lab0-pytorch-basics/Lab0.ipynb).
 
 ### Part 1: MobileNetV2 on CIFAR-10
 
@@ -25,7 +25,7 @@ Fine-tunes an ImageNet-pretrained MobileNetV2 on CIFAR-10. Images are resized to
 | Optimizer | AdamW (lr `1e-4`, weight decay `1e-4`), batch size 128, 15 epochs |
 | Test accuracy | **93.62%** |
 
-The trained weights are saved as [`model.pt`](Lab0/model.pt) and exported to ONNX as [`model.onnx`](Lab0/model.onnx) (opset 17). Reloading `model.pt` gives the same accuracy.
+The trained weights are saved as [`model.pt`](lab0-pytorch-basics/model.pt) and exported to ONNX as [`model.onnx`](lab0-pytorch-basics/model.onnx) (opset 17). Reloading `model.pt` gives the same accuracy.
 
 ### Part 2: Llama 3.2 1B with `torch.compile`
 
@@ -39,7 +39,7 @@ Compares the generation time of `meta-llama/Llama-3.2-1B-Instruct` (FP16, 128 to
 
 ### GPU device query
 
-[`devquery.cu`](Lab0/devquery.cu) prints the GPU's specs (compute capability, SM count, clocks, memory bus width, L2 cache size).
+[`devquery.cu`](lab0-pytorch-basics/devquery.cu) prints the GPU's specs (compute capability, SM count, clocks, memory bus width, L2 cache size).
 
 ```bash
 nvcc devquery.cu -o devquery
@@ -65,15 +65,15 @@ At $4096^3$:
 | `reg2d_128x128x8_8x8` | 10.67 | 12,877 | 55.9% |
 | **`custom_vec4_dbuf`** | **7.87** | **17,467** | **76.5%** |
 
-The final kernel is **57× faster than the naive kernel**. Details, profiling and build steps are in [`Lab1/README.md`](Lab1/README.md).
+The final kernel is **57× faster than the naive kernel**. Details, profiling and build steps are in [`lab1-cuda-sgemm/README.md`](lab1-cuda-sgemm/README.md).
 
 ## Lab2 — Large Language Model Compression
 
-Three parts on model compression. Details and run steps are in [`Lab2/README.md`](Lab2/README.md).
+Three parts on model compression. Details and run steps are in [`lab2-llm-compression/README.md`](lab2-llm-compression/README.md).
 
 ### Part 1: Linear quantization
 
-Implements linear quantization step by step on MobileNetV2 in [`part1.ipynb`](Lab2/part1.ipynb): scale and zero point, per-channel and group-wise quantization, integer-only Linear / Conv, clipping search, BatchNorm folding and fake quantization with a straight-through estimator. All tests pass.
+Implements linear quantization step by step on MobileNetV2 in [`part1.ipynb`](lab2-llm-compression/part1.ipynb): scale and zero point, per-channel and group-wise quantization, integer-only Linear / Conv, clipping search, BatchNorm folding and fake quantization with a straight-through estimator. All tests pass.
 
 ### Part 2: Compressing Qwen3-4B
 
@@ -87,7 +87,7 @@ Compresses the 252 Linear layers of `Qwen/Qwen3-4B` under four targets. PPL is W
 | 4 | pruning ≥ 20%, ≥ 85%, PPL < 50 | structured pruning + GPTQ | 85.98% | 24.63 |
 
 ```bash
-cd Lab2/Part2 && bash 314553040_run.sh
+cd lab2-llm-compression/part2 && bash 314553040_run.sh
 ```
 
 ### Part 3: Calibration-free MX quantization (AdaptQuant)
@@ -100,14 +100,14 @@ Every 16 × 32 tile of the weights and activations is stored in MXFP4 or MXFP6, 
 | **AdaptQuant** | **5.242** (limit 5.3) | **14.36** |
 
 ```bash
-cd Lab2/Part3 && bash run.sh
+cd lab2-llm-compression/part3 && bash run.sh
 ```
 
 Parts 2 and 3 need Python 3.11 and `torch==2.5.1+cu121`; the scripts install the other packages from `requirements.txt`.
 
 ## Lab3 — KV Cache Compression
 
-Details are in [`Lab3/README.md`](Lab3/README.md).
+Details are in [`lab3-kv-cache-compression/README.md`](lab3-kv-cache-compression/README.md).
 
 ### Part 1: KV cache basics
 
@@ -115,7 +115,7 @@ With Llama-3.2-1B, the cache makes generating 64 tokens 12.2× faster at a 4096-
 
 ### Part 2: Writing presses for kvpress
 
-Four presses in [`my_presses.py`](Lab3/part2/my_presses.py): KeyDiff, keep-first-and-last, SnapKV (window queries recomputed from the hidden states) and PyramidKV. All 35 tests pass. RULER 4K, Llama-3.2-3B-Instruct, half of the cache kept:
+Four presses in [`my_presses.py`](lab3-kv-cache-compression/part2/my_presses.py): KeyDiff, keep-first-and-last, SnapKV (window queries recomputed from the hidden states) and PyramidKV. All 35 tests pass. RULER 4K, Llama-3.2-3B-Instruct, half of the cache kept:
 
 | | Full | Knorm | KeyDiff | SnapKV | SnapKV, question-aware |
 |:--|--:|--:|--:|--:|--:|
@@ -127,7 +127,7 @@ R-KV (NeurIPS 2025), a decoding-time eviction method for reasoning models that c
 
 ## Lab4 — Speculative Decoding
 
-Draft Qwen2.5-0.5B, target Qwen2.5-3B, all in [`lab4.ipynb`](Lab4/lab4.ipynb). Details are in [`Lab4/README.md`](Lab4/README.md).
+Draft Qwen2.5-0.5B, target Qwen2.5-3B, all in [`lab4.ipynb`](lab4-speculative-decoding/lab4.ipynb). Details are in [`lab4-speculative-decoding/README.md`](lab4-speculative-decoding/README.md).
 
 - **Roofline:** 676 GB/s and 113.3 TFLOP/s measured (88% / 73% of the datasheet); decoding at batch size 1 sits at 1 FLOP/byte against a ridge point of 168.
 - **Speculative decoding:** plain eager speculation is barely faster (math ×1.12), because at batch size 1 the draft's cost follows its layer count, not its size.

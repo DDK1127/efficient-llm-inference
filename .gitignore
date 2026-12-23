@@ -1,16 +1,16 @@
 Submitted/
 .DS_Store
 **/data/
-Lab0/devquery
+lab0-pytorch-basics/devquery
 
 # Lab1: Nsight Compute / Nsight Systems reports (507 MB, one file > 100 MB)
-Lab1/nsight_Compute_report/
+lab1-cuda-sgemm/nsight_Compute_report/
 *.ncu-rep
 *.nsys-rep
 *.sqlite
 
 # Lab1: report (PDF, LaTeX source and screenshots are kept local)
-Lab1/report/
+lab1-cuda-sgemm/report/
 
 # LaTeX build files
 *.aux
@@ -21,33 +21,33 @@ Lab1/report/
 *.fdb_latexmk
 
 # Lab2: files from the TA or others (template copies, model weights, the paper PDF)
-Lab2/*.pth
-Lab2/part1_original.ipynb
-Lab2/evaluate.py
-Lab2/run_eval.py
-Lab2/Part3/*.pdf
+lab2-llm-compression/*.pth
+lab2-llm-compression/part1_original.ipynb
+lab2-llm-compression/evaluate.py
+lab2-llm-compression/run_eval.py
+lab2-llm-compression/part3/*.pdf
 
 # Lab2: reports are kept local (same as Lab1)
-Lab2/report_part*/
+lab2-llm-compression/report_part*/
 
 # Python cache
 __pycache__/
 
 # Lab3: report and its screenshots are kept local (same as Lab1, Lab2)
-Lab3/report.md
-Lab3/report.pdf
-Lab3/report_style.css
-Lab3/make_pdf.sh
-Lab3/part2/*.png
+lab3-kv-cache-compression/report.md
+lab3-kv-cache-compression/report.pdf
+lab3-kv-cache-compression/report_style.css
+lab3-kv-cache-compression/make_pdf.sh
+lab3-kv-cache-compression/part2/*.png
 
 # Lab3: the surveyed paper is not redistributed
-source/rkv/
+course-materials/rkv/
 
-# Lab4: report is kept local (same as Lab1–3); env files come from source/lab4.zip
-Lab4/report.md
-Lab4/report.pdf
-Lab4/report_style.css
-Lab4/make_pdf.sh
-Lab4/pyproject.toml
-Lab4/uv.lock
-Lab4/.python-version
+# Lab4: report is kept local (same as Lab1–3); env files come from course-materials/lab4.zip
+lab4-speculative-decoding/report.md
+lab4-speculative-decoding/report.pdf
+lab4-speculative-decoding/report_style.css
+lab4-speculative-decoding/make_pdf.sh
+lab4-speculative-decoding/pyproject.toml
+lab4-speculative-decoding/uv.lock
+lab4-speculative-decoding/.python-version

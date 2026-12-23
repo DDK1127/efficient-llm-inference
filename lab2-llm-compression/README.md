@@ -35,7 +35,7 @@ All tests pass. Extra cells after some questions check the results by hand.
 
 ---
 
-## Part 2 — Compressing Qwen3-4B ([`Part2/`](Part2))
+## Part 2 — Compressing Qwen3-4B ([`part2/`](part2))
 
 | Case | Target | Method | Ratio | PPL |
 |:--:|:--|:--|--:|--:|
@@ -54,7 +54,7 @@ All tests pass. Extra cells after some questions check the results by hand.
 
 **Run.**
 ```bash
-cd Part2
+cd part2
 bash 314553040_run.sh        # installs packages, runs the 4 cases (about 24 min on an A6000)
 ```
 
@@ -70,7 +70,7 @@ bash 314553040_run.sh        # installs packages, runs the 4 cases (about 24 min
 
 ---
 
-## Part 3 — Calibration-free MX quantization ([`Part3/`](Part3))
+## Part 3 — Calibration-free MX quantization ([`part3/`](part3))
 
 AdaptQuant stores every 16 × 32 tile of every weight and every Linear input activation in **MXFP4** or **MXFP6** (32-value blocks with a power-of-two E8M0 scale). A tile becomes MXFP6 when $\log_2(\text{amax}/\text{rms}) \ge t_1$. The 14 thresholds were derived once on a different model, **Qwen2.5-1.5B**, and are used unchanged on Qwen3-4B, so no Qwen3-4B data is used.
 
@@ -85,9 +85,9 @@ The budget is $(W + A)/2 \le 5.3$ bits, including the shared scale and a 1-bit f
 
 **Run.**
 ```bash
-cd Part3
+cd part3
 bash run.sh                  # about 4 min on an A6000
 python derive.py --target-bits 5.6 --out thresholds.json   # optional: re-derive the thresholds
 ```
 
-See [`Part3/README.md`](Part3/README.md) for the bit accounting and the file list.
+See [`part3/README.md`](part3/README.md) for the bit accounting and the file list.

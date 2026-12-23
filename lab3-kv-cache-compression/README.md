@@ -11,7 +11,7 @@ All runs use **Llama-3.2-3B-Instruct** in float16 unless noted, on an NVIDIA RTX
 | | |
 |:--|:--|
 | Environment | `uv sync` in the TA's lab folder (Python 3.11, torch 2.6.0+cu124, transformers 5.2.0, kvpress snapshot `0cb673a`) |
-| Template | [`source/lab3.zip`](../source/lab3.zip) |
+| Template | [`course-materials/lab3.zip`](../course-materials/lab3.zip) |
 | This folder | only the files I wrote or produced; copy them into the lab folder to run |
 
 ---
