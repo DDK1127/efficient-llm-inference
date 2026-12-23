@@ -42,3 +42,12 @@ Lab3/part2/*.png
 
 # Lab3: the surveyed paper is not redistributed
 source/rkv/
+
+# Lab4: report is kept local (same as Lab1–3); env files come from source/lab4.zip
+Lab4/report.md
+Lab4/report.pdf
+Lab4/report_style.css
+Lab4/make_pdf.sh
+Lab4/pyproject.toml
+Lab4/uv.lock
+Lab4/.python-version

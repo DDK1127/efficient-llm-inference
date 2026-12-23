@@ -8,6 +8,7 @@ Labs for the Edge AI course at NYCU, Fall 2025.
 | [Lab1](Lab1) | FP32 SGEMM kernel in CUDA, from a naive kernel to 76.5% of cuBLAS |
 | [Lab2](Lab2) | Compressing Qwen3-4B: linear quantization, GPTQ, low-rank SVD, structured pruning, and MX-format quantization (AdaptQuant) |
 | [Lab3](Lab3) | KV cache compression: cache-size analysis, KeyDiff / SnapKV / PyramidKV presses in kvpress, RULER evaluation, and a survey of R-KV |
+| [Lab4](Lab4) | Speculative decoding: roofline analysis, draft/target speculation, CUDA graphs and `torch.compile`, tree vs. batched speculation |
 
 ## Lab0 — PyTorch Basics and `torch.compile`
 
@@ -124,3 +125,11 @@ Four presses in [`my_presses.py`](Lab3/part2/my_presses.py): KeyDiff, keep-first
 
 R-KV (NeurIPS 2025), a decoding-time eviction method for reasoning models that combines SnapKV-style attention with a KeyDiff-like redundancy score.
 
+## Lab4 — Speculative Decoding
+
+Draft Qwen2.5-0.5B, target Qwen2.5-3B, all in [`lab4.ipynb`](Lab4/lab4.ipynb). Details are in [`Lab4/README.md`](Lab4/README.md).
+
+- **Roofline:** 676 GB/s and 113.3 TFLOP/s measured (88% / 73% of the datasheet); decoding at batch size 1 sits at 1 FLOP/byte against a ridge point of 168.
+- **Speculative decoding:** plain eager speculation is barely faster (math ×1.12), because at batch size 1 the draft's cost follows its layer count, not its size.
+- **CUDA graphs + `torch.compile`:** draft step 16.5 → 2.4 ms; speculation then reaches **×2.02** on math (predicted ×2.07).
+- **Tree vs. batch:** trees raise τ but only pay off on chat; the batched speedup shrinks from ×1.93 (B = 1) to ×1.48 (B = 16).
